@@ -1,0 +1,23 @@
+{
+  "name": "onkar-potdar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.2.6",
+    "@fontsource-variable/newsreader": "^5.2.6",
+    "@fontsource/mrs-saint-delafield": "^5.2.6",
+    "@fontsource/space-mono": "^5.2.6",
+    "gsap": "^3.12.7",
+    "lenis": "^1.1.20",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}

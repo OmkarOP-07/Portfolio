@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onkar Potdar — Full-stack &amp; AI Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Onkar Potdar — B.Tech IT student, Full-stack &amp; AI Developer building RAG pipelines, multi-agent AI workflows, and interactive web applications."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Onkar Potdar — Full-stack &amp; AI Developer" />
+    <meta
+      property="og:description"
+      content="Full-stack &amp; AI Developer building intelligent systems with RAG, LangGraph, React, and Node.js."
+    />
+    <meta property="og:image" content="/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Onkar Potdar — Full-stack &amp; AI Developer" />
+    <meta
+      name="twitter:description"
+      content="Full-stack &amp; AI Developer building intelligent systems with RAG, LangGraph, React, and Node.js."
+    />
+    <meta name="twitter:image" content="/assets/og-image.png" />
+    <meta name="theme-color" content="#07080c" />
+    <link rel="icon" type="image/webp" href="/assets/portrait.webp" />
+    <script type="module" crossorigin src="/assets/index-3nlpLWLo.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CcQwKgDF.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Fixed Navigation Bar -->
+      <header class="topbar" id="topbar">
+        <a href="#hero" class="topbar__brand" data-nav="hero">
+          <span>onkar</span><span class="dot" aria-hidden="true"></span>
+        </a>
+        <nav class="topbar__nav" aria-label="Primary navigation">
+          <a href="#about" data-nav="about">About</a>
+          <a href="#work" data-nav="work">Work</a>
+          <a href="#projects" data-nav="projects">Projects</a>
+          <a href="#skills" data-nav="skills">Skills</a>
+          <a href="#journey" data-nav="journey">Journey</a>
+          <a href="#contact" data-nav="contact">Contact</a>
+        </nav>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="topbar__resume"
+        >
+          Resume <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <!-- Mobile menu toggle -->
+      <button class="topbar__menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#journey" data-nav="journey">Journey</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+      </div>
+
+      <main id="smooth-wrapper">
+        <!-- 1. HERO (100vh, black) -->
+        <section class="section section--hero" id="hero">
+          <canvas id="hero-ring-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+          <div class="hero__shade" aria-hidden="true"></div>
+
+          <div class="hero__portrait-wrap">
+            <img
+              src="/assets/portrait.webp"
+              alt="Portrait of Onkar Potdar"
+              class="hero__portrait"
+              width="1297"
+              height="1212"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="hero__content">
+            <div class="hero__left">
+              <p class="mono-kicker hero__kicker">Hi, I'm Onkar</p>
+              <h1 class="hero__title">
+                <span class="mask-line"><span class="mask-inner">Full-stack &amp;</span></span>
+                <span class="mask-line"><span class="mask-inner"><em>AI</em> Developer</span></span>
+              </h1>
+              <button class="pill-btn hero__cta" id="hero-cta" type="button">
+                <span class="pill-btn__icon" aria-hidden="true">↓</span>
+                <span class="pill-btn__text">See my work</span>
+              </button>
+            </div>
+
+            <div class="hero__quote-block">
+              <blockquote class="hero__quote" id="hero-quote"></blockquote>
+              <p class="script-sig hero__sig">Onkar Potdar</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. WHY ME, THE DOOR -> ABOUT (blazer blue -> light) -->
+        <section class="section section--door" id="why-door" data-sink-target>
+          <div class="section-arc section-arc--blue" aria-hidden="true">
+            <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+              <path d="M0,240 Q720,0 1440,240 L1440,240 L0,240 Z" fill="#84afe5" />
+            </svg>
+          </div>
+
+          <div class="door-stage" id="door-stage">
+            <div class="door-bg-grid" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="door-watermark" aria-hidden="true">WHY</div>
+
+            <!-- About interior revealed as doorway opens -->
+            <div class="about-panel" id="about">
+              <div class="about-panel__inner">
+                <div class="about-panel__left">
+                  <div class="about-arch-frame">
+                    <img
+                      src="/assets/portrait-hero.webp"
+                      alt="Onkar Potdar portrait"
+                      loading="lazy"
+                      class="about-arch-frame__img"
+                    />
+                  </div>
+                  <p class="about-arch-caption">Onkar Potdar · Solapur, India</p>
+                </div>
+                <div class="about-panel__right">
+                  <div class="section-label section-label--dark">
+                    <span class="section-label__dot"></span>
+                    <span class="section-label__text">About me</span>
+                    <span class="section-label__line"></span>
+                  </div>
+                  <h2 class="about-statement">
+                    Building <em>intelligent systems</em>, driven by curiosity and innovation.
+                  </h2>
+                  <p class="about-bio" id="about-bio"></p>
+                  <dl class="about-facts" id="about-facts"></dl>
+                </div>
+              </div>
+            </div>
+
+            <!-- The 3D Arch Door -->
+            <div class="door-assembly" id="door-assembly">
+              <!-- Four Counters around the Arch -->
+              <div class="arch-counters" id="arch-counters"></div>
+
+              <div class="arch-frame" id="arch-frame">
+                <div class="arch-door-leaves" id="arch-door-leaves">
+                  <div class="arch-leaf arch-leaf--left"></div>
+                  <div class="arch-leaf arch-leaf--right"></div>
+                </div>
+                <div class="arch-inner-copy" id="arch-inner-copy">
+                  <p class="mono-kicker arch-kicker">Why me</p>
+                  <h2 class="arch-title">Code that turns ideas into impact</h2>
+                  <p class="arch-sentence">
+                    I combine software engineering with practical AI innovation to build intelligent,
+                    user-focused solutions that solve real-world problems.
+                  </p>
+                  <p class="script-sig arch-sig">Onkar Potdar</p>
+                </div>
+              </div>
+
+              <p class="door-hint" id="door-hint">Scroll to open the door</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. WORK, THE STUDIO (black, pinned) -->
+        <section class="section section--work" id="work" data-sink-target>
+          <div class="section-arc section-arc--black" aria-hidden="true">
+            <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+              <path d="M0,240 Q720,0 1440,240 L1440,240 L0,240 Z" fill="#07080c" />
+            </svg>
+          </div>
+
+          <div class="work-stage" id="work-stage">
+            <div class="work-glow" aria-hidden="true"></div>
+            <div class="work-header">
+              <div class="section-label">
+                <span class="section-label__dot"></span>
+                <span class="section-label__text">Selected work</span>
+                <span class="section-label__line"></span>
+              </div>
+              <div class="work-header__meta">
+                <span class="work-screening">Now screening</span>
+                <span class="work-counter" id="work-counter">01 / 04</span>
+              </div>
+            </div>
+
+            <div class="work-reel-viewport">
+              <div class="work-reel-track" id="work-reel-track"></div>
+              <div class="work-floor" aria-hidden="true"></div>
+            </div>
+
+            <div class="work-caption" id="work-caption">
+              <p class="work-caption__kind" id="work-kind"></p>
+              <h3 class="work-caption__title" id="work-title"></h3>
+              <p class="work-caption__desc" id="work-desc"></p>
+              <div class="work-caption__actions">
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="work-visit-btn"
+                  id="work-visit-btn"
+                >
+                  Visit project <span aria-hidden="true">↗</span>
+                </a>
+                <button class="work-fullscreen-btn" id="work-fullscreen-btn" type="button">
+                  Watch full screen <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. CORE PROJECTS (black, pinned) -->
+        <section class="section section--projects" id="projects" data-sink-target>
+          <div class="section-arc section-arc--black" aria-hidden="true">
+            <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+              <path d="M0,240 Q720,0 1440,240 L1440,240 L0,240 Z" fill="#07080c" />
+            </svg>
+          </div>
+
+          <div class="projects-stage" id="projects-stage">
+            <div class="projects-top">
+              <div class="section-label">
+                <span class="section-label__dot"></span>
+                <span class="section-label__text">Core projects</span>
+                <span class="section-label__line"></span>
+              </div>
+              <span class="projects-counter" id="projects-counter">01 / 03</span>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+              <div class="projects-left" id="projects-left">
+                <p class="projects-kind" id="project-kind"></p>
+                <h2 class="projects-name" id="project-name"></h2>
+                <p class="projects-hook" id="project-hook"></p>
+
+                <div class="projects-beats" id="project-beats"></div>
+                <div class="projects-dots" id="project-dots" aria-hidden="true"></div>
+
+                <p class="projects-stack" id="project-stack"></p>
+                <div class="projects-actions">
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pill-btn pill-btn--github"
+                    id="project-github"
+                  >
+                    <span class="pill-btn__text">View on GitHub</span>
+                    <span class="pill-btn__icon pill-btn__icon--blue" aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pill-btn pill-btn--live"
+                    id="project-live"
+                    hidden
+                  >
+                    <span class="pill-btn__text">Visit Project</span>
+                    <span class="pill-btn__icon" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="projects-right">
+                <div class="browser-glow" aria-hidden="true"></div>
+                <div class="browser-window" id="project-browser">
+                  <div class="browser-window__bar">
+                    <div class="browser-dots" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <a
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="browser-url"
+                      id="project-url"
+                    >
+                      github.com/OmkarOP-07
+                    </a>
+                  </div>
+                  <div class="browser-window__body" id="project-mock"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="projects-tabs" id="project-tabs" role="tablist" aria-label="Core projects"></div>
+          </div>
+        </section>
+
+        <!-- 5. SKILLS (white, pinned) -->
+        <section class="section section--skills" id="skills" data-sink-target>
+          <div class="section-arc section-arc--white" aria-hidden="true">
+            <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+              <path d="M0,240 Q720,0 1440,240 L1440,240 L0,240 Z" fill="#ffffff" />
+            </svg>
+          </div>
+
+          <div class="skills-stage" id="skills-stage">
+            <div class="skills-header">
+              <div class="section-label section-label--dark">
+                <span class="section-label__dot"></span>
+                <span class="section-label__text">Skills</span>
+                <span class="section-label__line"></span>
+              </div>
+              <div class="skills-heading-row">
+                <h2 class="skills-title">The stack, <em>in your hands</em></h2>
+                <div class="skills-meta">
+                  <div class="skills-legend">
+                    <span><i class="legend-dot legend-dot--black"></i> Languages</span>
+                    <span><i class="legend-dot legend-dot--blue"></i> Frameworks &amp; AI</span>
+                    <span><i class="legend-dot legend-dot--white"></i> Tools &amp; Cloud</span>
+                  </div>
+                  <p class="skills-hint">Push them around, or pick one up</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="skills-arena" id="skills-arena">
+              <canvas id="skills-canvas"></canvas>
+              <div class="skills-a11y-list" id="skills-a11y-list" aria-label="Skills list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. JOURNEY (blazer blue, pinned) -->
+        <section class="section section--journey" id="journey" data-sink-target>
+          <div class="section-arc section-arc--blue" aria-hidden="true">
+            <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+              <path d="M0,240 Q720,0 1440,240 L1440,240 L0,240 Z" fill="#84afe5" />
+            </svg>
+          </div>
+
+          <div class="journey-stage" id="journey-stage">
+            <div class="journey-header">
+              <div class="section-label section-label--onblue">
+                <span class="section-label__dot"></span>
+                <span class="section-label__text">Journey</span>
+                <span class="section-label__line"></span>
+              </div>
+              <h2 class="journey-title">Education and <em>experience</em></h2>
+            </div>
+
+            <div class="journey-body">
+              <div class="journey-dial-wrap">
+                <svg class="journey-dial" id="journey-dial" viewBox="0 0 420 420" aria-hidden="true">
+                  <circle cx="210" cy="210" r="168" class="dial-track" />
+                  <circle cx="210" cy="210" r="168" class="dial-progress" id="dial-progress" />
+                  <g id="dial-ticks"></g>
+                  <g id="dial-hand" class="dial-hand">
+                    <line x1="210" y1="210" x2="210" y2="56" />
+                    <circle cx="210" cy="210" r="6" />
+                  </g>
+                </svg>
+                <div class="journey-center-year" id="journey-center-year">2021</div>
+              </div>
+
+              <div class="journey-detail" id="journey-detail">
+                <p class="journey-detail__period" id="journey-period"></p>
+                <h3 class="journey-detail__title" id="journey-milestone-title"></h3>
+                <p class="journey-detail__place" id="journey-place"></p>
+                <p class="journey-detail__desc" id="journey-desc"></p>
+                <div class="journey-progress-dots" id="journey-dots"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. RECOGNITION (black, pinned) -->
+        <section class="section section--recognition" id="recognition" data-sink-target>
+          <div class="section-arc section-arc--black" aria-hidden="true">
+            <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+              <path d="M0,240 Q720,0 1440,240 L1440,240 L0,240 Z" fill="#07080c" />
+            </svg>
+          </div>
+
+          <div class="recognition-stage" id="recognition-stage">
+            <div class="recognition-header">
+              <div class="section-label">
+                <span class="section-label__dot"></span>
+                <span class="section-label__text">Recognition</span>
+                <span class="section-label__line"></span>
+              </div>
+              <h2 class="recognition-title">The numbers, <em>and the paper</em></h2>
+            </div>
+
+            <div class="recognition-grid">
+              <div class="recognition-left">
+                <div class="ach-number-wrap">
+                  <div class="ach-number" id="ach-number">4</div>
+                </div>
+                <h3 class="ach-caption" id="ach-caption"></h3>
+                <p class="ach-sub" id="ach-sub"></p>
+                <div class="ach-bar">
+                  <div class="ach-bar__fill" id="ach-bar-fill"></div>
+                </div>
+                <p class="ach-counter" id="ach-counter">01 / 06 · Achievements</p>
+              </div>
+
+              <div class="recognition-right">
+                <div class="cert-header">
+                  <span class="cert-header__label">Certifications</span>
+                  <span class="cert-header__count" id="cert-counter">0 / 3</span>
+                </div>
+                <ul class="cert-list" id="cert-list"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. CONTACT (black) -->
+        <section class="section section--contact" id="contact">
+          <div class="section-arc section-arc--black" aria-hidden="true">
+            <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+              <path d="M0,240 Q720,0 1440,240 L1440,240 L0,240 Z" fill="#07080c" />
+            </svg>
+          </div>
+
+          <div class="contact-stage">
+            <div class="section-label section-label--center">
+              <span class="section-label__dot"></span>
+              <span class="section-label__text">Contact</span>
+              <span class="section-label__line"></span>
+            </div>
+
+            <h2 class="contact-headline">
+              Have an idea? <em>Let's build it calmly.</em>
+            </h2>
+
+            <button class="email-pill" id="email-pill" type="button" data-email="ompotdar7498@gmail.com">
+              <span>ompotdar7498@gmail.com</span>
+              <span class="email-pill__copy">Copy</span>
+            </button>
+
+            <div class="contact-links">
+              <a href="https://github.com/OmkarOP-07" target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/onkar-potdar-4216332ba/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn ↗
+              </a>
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                Resume ↗
+              </a>
+            </div>
+
+            <p class="script-sig contact-sig">Onkar Potdar</p>
+          </div>
+
+          <footer class="site-footer">
+            <p class="footer-copy">© <span id="footer-year">2026</span> Onkar Potdar</p>
+            <p class="footer-time" id="footer-time">Solapur, IN · --:--:-- IST</p>
+            <button class="footer-top" id="back-to-top" type="button">Back to top ↑</button>
+          </footer>
+        </section>
+      </main>
+
+      <!-- Fullscreen Work Lightbox -->
+      <div class="lightbox" id="work-lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
+        <div class="lightbox__dialog">
+          <div class="lightbox__head">
+            <div>
+              <p class="lightbox__kind" id="lightbox-kind"></p>
+              <h3 class="lightbox__title" id="lightbox-title"></h3>
+            </div>
+            <div class="lightbox__actions">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="lightbox__link"
+                id="lightbox-link"
+              >
+                Open project ↗
+              </a>
+              <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close video">
+                ✕
+              </button>
+            </div>
+          </div>
+          <video id="lightbox-video" controls playsinline loop muted></video>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+  </body>
+</html>
