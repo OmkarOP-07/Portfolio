@@ -63,14 +63,23 @@ export function initJourneyDial({ reducedMotion }) {
   const dotEls = dotsEl ? [...dotsEl.querySelectorAll('span')] : [];
 
   let activeIdx = -1;
-  const renderMilestone = (idx, animate = false) => {
+  let activeDisplayYear = -1;
+  const scrollStops = [0, 0.25, 0.43, 0.61, 0.77, 0.92];
+
+  const setCenterYear = (yearNum) => {
+    if (yearNum === activeDisplayYear) return;
+    activeDisplayYear = yearNum;
+    if (centerYearEl) centerYearEl.textContent = String(yearNum);
+  };
+
+  const renderMilestone = (idx, animate = false, syncYear = true) => {
     const m = JOURNEY_MILESTONES[idx];
     if (!m) return;
     if (idx === activeIdx) return;
     activeIdx = idx;
 
     const updateText = () => {
-      if (centerYearEl) centerYearEl.textContent = String(m.year);
+      if (syncYear) setCenterYear(m.year);
       if (periodEl) periodEl.textContent = m.period;
       if (titleEl) titleEl.textContent = m.title;
       if (placeEl) placeEl.textContent = m.place;
@@ -94,15 +103,33 @@ export function initJourneyDial({ reducedMotion }) {
     }
   };
 
-  renderMilestone(0, false);
+  renderMilestone(0, false, true);
 
   if (reducedMotion) {
     dotEls.forEach((d, i) => {
       d.style.cursor = 'pointer';
-      d.addEventListener('click', () => renderMilestone(i, false));
+      d.addEventListener('click', () => renderMilestone(i, false, true));
     });
     return null;
   }
+
+  const getDialState = (p) => {
+    const lastIdx = JOURNEY_MILESTONES.length - 1;
+    if (p >= scrollStops[lastIdx]) {
+      return { idx: lastIdx, dialYear: JOURNEY_MILESTONES[lastIdx].dialYear };
+    }
+    for (let i = 0; i < lastIdx; i++) {
+      const startP = scrollStops[i];
+      const endP = scrollStops[i + 1];
+      if (p < endP) {
+        const localT = Math.min(1, Math.max(0, (p - startP) / (endP - startP)));
+        const y0 = JOURNEY_MILESTONES[i].dialYear;
+        const y1 = JOURNEY_MILESTONES[i + 1].dialYear;
+        return { idx: i, dialYear: y0 + (y1 - y0) * localT };
+      }
+    }
+    return { idx: 0, dialYear: JOURNEY_MILESTONES[0].dialYear };
+  };
 
   const st = ScrollTrigger.create({
     trigger: '#journey',
@@ -113,16 +140,16 @@ export function initJourneyDial({ reducedMotion }) {
     anticipatePin: 1,
     onUpdate: (self) => {
       const p = Math.min(1, Math.max(0, self.progress));
-      const angle = p * 340;
+      const { idx, dialYear } = getDialState(p);
+      const dialFrac = Math.min(1, Math.max(0, (dialYear - startYear) / years));
+      const angle = dialFrac * 340;
       const sweep = (angle / 360) * circumference;
       progressCircle.style.strokeDashoffset = `${circumference - sweep}`;
       hand.setAttribute('transform', `rotate(${angle.toFixed(2)} 210 210)`);
 
-      const idx = Math.min(
-        JOURNEY_MILESTONES.length - 1,
-        Math.floor(p * JOURNEY_MILESTONES.length)
-      );
-      renderMilestone(idx, true);
+      const displayYear = Math.min(endYear, Math.floor(dialYear + 1e-4));
+      setCenterYear(displayYear);
+      renderMilestone(idx, true, false);
     },
   });
 
